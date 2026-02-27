@@ -1,4 +1,8 @@
 const User = require('../models/User')
+const jwt = require('jsonwebtoken');
+require('dotenv').config();
+
+const secretKey = process.env.JWT_SECRET;
 
 
 async function registerUser(req,res) {
@@ -18,8 +22,36 @@ async function registerUser(req,res) {
     }
 }
 
+async function loginUser(req,res) {
+    try {
+        const {username, password} = req.body;
+        const user = await User.findOne({username});
+        if (!user) {
+            return res.status(404).send({error:"Authentication Failed!"});
+        }
+        const isPassword = await user.comparePassword(password);
+        if(!isPassword) {
+            return res.status(404).send({error: "Wrong Password!"})
+        }
+        let token = jwt.sign({userId:user?._id},secretKey,{expiresIn:'1h'});
+        let finalData = {
+            userID:user?._id,
+            username:user?.username,
+            firstName:user?.firstname,
+            lastName:user?.lastname,
+            token
+        }
+        res.send(finalData);
+
+    } catch(err) {
+        console.log(err);
+        res.status(400).send(err)
+    }
+}
+
 const AuthController = {
-    registerUser
+    registerUser,
+    loginUser
 }
 
 module.exports = AuthController;

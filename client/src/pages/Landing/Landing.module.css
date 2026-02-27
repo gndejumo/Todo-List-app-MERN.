@@ -1,0 +1,100 @@
+/* Main Wrapper */
+.landing__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 10%;
+  min-height: 90vh;
+  background: linear-gradient(to right, #f9fafc, #eef2ff);
+  gap: 40px;
+}
+
+/* Left Text Section */
+.landing__text {
+  flex: 1;
+}
+
+.landing__text h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1e293b;
+  margin-bottom: 30px;
+}
+
+/* Optional if you want to move primaryText here instead of global */
+.primaryText {
+  color: #6366f1;
+}
+
+/* Button Wrapper */
+.btnWrapper {
+  display: flex;
+  gap: 20px;
+}
+
+/* Primary Button */
+.primaryBtn {
+  padding: 12px 28px;
+  background-color: #6366f1;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.primaryBtn:hover {
+  background-color: #4f46e5;
+  transform: translateY(-2px);
+}
+
+/* Secondary Button */
+.secondaryBtn {
+  padding: 12px 28px;
+  border: 2px solid #6366f1;
+  color: #6366f1;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.secondaryBtn:hover {
+  background-color: #6366f1;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Image Section */
+.landing__img {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.landing__img img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .landing__wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .btnWrapper {
+    justify-content: center;
+  }
+
+  .landing__text h1 {
+    font-size: 2.3rem;
+  }
+
+  .landing__img img {
+    max-width: 400px;
+  }
+}
